@@ -1,0 +1,28 @@
+e=0.0 samples=8192 cutoffs=(1, 1, 2) peak=2 P/Pcirc=1.000000000 through10=100.000000000% power relative residual=+2.22e-16 Newton max=2.22e-12
+e=0.0 samples=16384 cutoffs=(1, 1, 2) peak=2 P/Pcirc=1.000000000 through10=100.000000000% power relative residual=+2.22e-16 Newton max=2.23e-12
+e=0.5 samples=8192 cutoffs=(5, 13, 12) peak=4 P/Pcirc=4.884312000 through10=97.280773550% power relative residual=+7.55e-15 Newton max=2.29e-11
+e=0.5 samples=16384 cutoffs=(5, 13, 12) peak=4 P/Pcirc=4.884312000 through10=97.280773550% power relative residual=+7.55e-15 Newton max=2.31e-11
+e=0.8 samples=8192 cutoffs=(10, 63, 56) peak=18 P/Pcirc=110.901539399 through10=8.512831911% power relative residual=+4.64e-14 Newton max=6.19e-11
+e=0.8 samples=16384 cutoffs=(10, 63, 56) peak=18 P/Pcirc=110.901539399 through10=8.512831911% power relative residual=+4.69e-14 Newton max=6.22e-11
+e=0.9 samples=8192 cutoffs=(14, 188, 164) peak=51 P/Pcirc=1243.113478601 through10=0.163446528% power relative residual=+2.09e-13 Newton max=1.52e-10
+At N=14: position RMS=0.965892%, acceleration RMS=87.525442%, power retained=0.658054%
+e=0.9 samples=16384 cutoffs=(14, 188, 164) peak=51 P/Pcirc=1243.113478601 through10=0.163446528% power relative residual=+1.80e-13 Newton max=1.60e-10
+At N=14: position RMS=0.965892%, acceleration RMS=87.525442%, power retained=0.658054%
+Position, centered RMS cutoff: 23
+N=14 output cutoff=0.6580540% input cutoff=10.2949990% signed excess=-89.7050010%
+N=51 output cutoff=36.0027835% input cutoff=84.2889277% signed excess=-15.7110723%
+N=100 output cutoff=85.7075089% input cutoff=102.6728281% signed excess=+2.6728281%
+N=164 output cutoff=99.0363451% input cutoff=100.3959884% signed excess=+0.3959884%
+N=188 output cutoff=99.6873263% input cutoff=100.1432275% signed excess=+0.1432275%
+N=512 output cutoff=100.0000000% input cutoff=100.0000000% signed excess=+0.0000000%
+Burgers k=1 relative RMS=43.150592% slope=-0.9021101 signed error=+9.0978899 relative shortfall=90.978899%
+Burgers k=10 relative RMS=4.896471% slope=-4.7116497 signed error=+5.2883503 relative shortfall=52.883503%
+Burgers k=50 relative RMS=0.221884% slope=-9.0084187 signed error=+0.9915813 relative shortfall=9.915813%
+Burgers k=100 relative RMS=0.018911% slope=-9.8384472 signed error=+0.1615528 relative shortfall=1.615528%
+Burgers k=200 relative RMS=0.000321% slope=-9.9946681 signed error=+0.0053319 relative shortfall=0.053319%
+Quantum sign=+1 N=1 density cosine amplitude +0.000000
+Quantum sign=+1 N=40 density cosine amplitude -0.000000
+Quantum sign=+1 N=41 density cosine amplitude +1.000000
+Quantum sign=-1 N=1 density cosine amplitude +0.000000
+Quantum sign=-1 N=40 density cosine amplitude -0.000000
+Quantum sign=-1 N=41 density cosine amplitude -1.000000

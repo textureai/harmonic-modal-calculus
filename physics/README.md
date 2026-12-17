@@ -1,5 +1,7 @@
 # Three physics problems at different resolutions
 
+[Advanced examples — gravity, radiation, fluid waves and quantum interference](advanced.md)
+
 A temperature sensor, a guitar string and two masses on springs give three different answers to one question. **If we keep only the slowest motion, what do we get wrong?**
 
 In ordinary coordinates we follow temperature at each point or track each mass separately. In harmonic modal calculus (HMC) we follow the strength of each pattern, then add the patterns to recover the same measurement. A mode is one such pattern. Resolution here means which modes we retain. The time axis and the physics stay fixed.

@@ -14,6 +14,10 @@ Harmonic Modal Calculus (HMC) starts with the individual waves, called *modes*, 
 
 ![One-mode and full solutions for heat, a string and coupled masses](physics/comparison.png)
 
+## What a smooth orbit can hide
+
+[Explore gravity, gravitational radiation, fluid waves and quantum interference](physics/advanced.md). In one eccentric orbit, 14 harmonics reproduced position with less than 1% relative RMS error. Differentiating that approximation twice gave an acceleration error of 87.5%. The report shows why the measurement matters and includes the code, predictions and numerical results.
+
 ## What can you use it for?
 
 The framework is especially useful when you know the rule governing a system but can measure or store only part of its state. It brings three questions into the same calculation.
