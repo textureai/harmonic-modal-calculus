@@ -8,6 +8,12 @@ Imagine a sensor that reports only the average height of a wave. A flat line at 
 
 Harmonic Modal Calculus (HMC) starts with the individual waves, called *modes*, that make up a signal. Each mode has a strength and a phase, which tells you where it is in its cycle. HMC describes how these modes change, combine and become visible to a particular measurement.
 
+## Try three classical physics problems
+
+[See the worked examples, graphs and reproducible calculations](physics/README.md). A heat ripple fades away, a plucked string regains its sharp peak, and two masses can move in opposite directions while their average displacement is zero. Each example compares the same physical measurement at different levels of detail.
+
+![One-mode and full solutions for heat, a string and coupled masses](physics/comparison.png)
+
 ## What can you use it for?
 
 The framework is especially useful when you know the rule governing a system but can measure or store only part of its state. It brings three questions into the same calculation.
