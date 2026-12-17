@@ -1,0 +1,560 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.12in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{173453}\definecolor{sea}{HTML}{00665C}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Harmonic Modal Calculus: Operators, Coupling and Resolution}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily\color{sea}HARMONIC MODAL CALCULUS}\rhead{\small\sffamily\color{navy}\nouppercase{\leftmark}}\cfoot{\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\newtheorem{thm}{Theorem}[section]\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}\newtheorem{lem}[thm]{Lemma}
+\theoremstyle{definition}\newtheorem{defn}[thm]{Definition}\newtheorem{ex}[thm]{Example}
+\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\setcounter{tocdepth}{1}\setlength{\parskip}{3pt}
+\raggedbottom\allowdisplaybreaks
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\color{sea}\bfseries FOUNDATIONS \quad / \quad MATHEMATICAL MONOGRAPH \hfill 2026}
+\vspace{12mm}
+
+{\Huge\bfseries\color{navy}Harmonic Modal Calculus\par}
+\medskip
+{\Large Operators, coupling and resolution\par}
+\bigskip
+\noindent\rule{\linewidth}{.5pt}
+
+\noindent Developed from Texture's \emph{Harmonic Modal Calculus} \cite{source}\\
+Mathematical development and exposition assisted by OpenAI Codex
+\bigskip
+
+\noindent\textbf{Abstract.}
+We formulate a calculus on graded coefficient spaces. A mode carries a label, a complex amplitude and an action of translations. Products combine labels. An observation selects which combinations are accessible. Starting from these data we derive the differential and integral calculus on the circle and study the obstruction to performing nonlinear operations at finite resolution.
+
+For quadratic evolution, two restricted bilinear maps decide whether the observed variables evolve autonomously. When one obstruction vanishes, we compute the exact worst-case error of the best instantaneous predictor. For conservative linear systems the same coupling determines the largest possible instantaneous transfer of squared norm and the initial value of a memory kernel. We give a finite reconstruction theorem, variational and geometric applications, and explicit approximation estimates. Counterexamples delimit the conclusions available from symmetry and projection.
+
+\medskip
+\noindent\textbf{Keywords.} Fourier analysis, graded algebras, spectral methods, observability, reduced dynamics, variational calculus.
+\medskip
+\vfill
+\noindent{\color{sea}\rule{\linewidth}{1pt}}
+\medskip
+
+\noindent{\Large\itshape When does observing part of a field give enough information to compute its next change?\par}
+\vspace{14mm}
+\clearpage
+\tableofcontents
+\subsection*{Scope and provenance}
+The coefficient-first perspective, modal integrals and emphasis on coupling follow \cite{source}. The analytic foundations belong to Fourier and operator theory \cite{mit}. The questions about retained data and signed transfer draw on the project's resolution studies \cite{lab}. Here they are formulated as mathematical statements independent of any physical interpretation. The least-error calculation, worked systems and organization around the observation $P$ are developments for this treatment. We make no priority claim. In particular, the memory equation is an instance of elimination of unresolved variables \cite{memory}, and finite linear reconstruction belongs to observability theory \cite{obs}.
+
+Readers familiar with Hilbert spaces can start with Sections~\ref{resolution}--\ref{memory}. Others may work on finite sums through the first reading. Every infinite-dimensional assertion below specifies its domain or uses the indicated norm limit. Time derivatives are written with a dot, spatial derivatives with $D$, and derivatives of maps on state space with $\mathrm d$.
+
+
+
+\sect{The modal viewpoint}
+Consider two fields with identical visible content, $1+e^{im\theta}$ and $1-e^{im\theta}$, where $m$ exceeds the resolution of an instrument. Multiplying either by $e^{-im\theta}$ makes the hidden sign visible in the mean. A coefficient that can be discarded when differentiating may therefore be essential when multiplying. The problem is to decide, before the calculation, what an observation preserves.
+
+\begin{defn}[Modal data]
+Let $\Gamma$ be a discrete abelian group written additively. Begin with the vector space of finite formal sums $c=\sum_{\gamma}c_\gamma e_\gamma$ over $\C$. Specify
+\begin{enumerate}
+\item orthonormal labels $e_\gamma$, product $e_\alpha e_\beta=e_{\alpha+\beta}$ and involution $e_\alpha^*=e_{-\alpha}$ extended conjugate-linearly,
+\item a real frequency $\omega:\Gamma\to\R$ additive under the label law,
+\item an observation $P$, initially the orthogonal projection onto a chosen set of labels.
+\end{enumerate}
+Harmonic Modal Calculus (HMC) studies operators built from these data, their domains under completion, and the extent to which their outputs can be computed from observations. We call the coefficients the state. A synthesis map gives the state a realization as a field.
+\end{defn}
+
+This is a working definition for the scalar, discrete theory. It separates three choices. The group determines which inputs can interact at an output. The frequency determines how they evolve under translation. The observation determines which distinctions a calculation can use. For instance $\Gamma=\Z^2$ and $\omega(k)=k_1$ leave all modes on the second axis stationary. Distinct labels need not have distinct frequencies.
+
+\begin{prop}[Compatibility]\label{compat}
+A diagonal operator $De_\gamma=\ii\omega(\gamma)e_\gamma$ obeys the product rule precisely when $\omega$ is additive. Equivalently $U_t e_\gamma=e^{\ii t\omega(\gamma)}e_\gamma$ preserves products for every real $t$.
+\end{prop}
+\begin{proof}
+Apply the product rule to $e_\alpha e_\beta$ and cancel the common basis vector. Exponentiation gives multiplicativity of $U_t$. Conversely differentiation at $t=0$ gives the product rule. Finite expansion suffices in each direction.
+\end{proof}
+
+Thus on $\Z$ fixing $De_1=\ii e_1$ forces the whole diagonal derivative. Its eigenvalues follow from the interaction law. On a finite group every such real frequency vanishes, since $m\gamma=0$ implies $m\omega(\gamma)=0$. A finite numerical grid therefore requires care even for a field originally defined on the circle.
+
+\sect{Analysis on the circle}
+Set $\T=\R/(2\pi\Z)$, $d\mu=d\theta/(2\pi)$, $\Gamma=\Z$ and $\omega(n)=n$. Write $\ip cd=\sum_n\overline{c_n}d_n$ (linear in the second argument). Let $\langle n\rangle=(1+n^2)^{1/2}$. For real $s$ define
+\[
+ h^s=\{c:\norm c_s^2=\sum_n\langle n\rangle^{2s}|c_n|^2<\infty\},
+ \qquad H=h^0=\ell^2(\Z).
+\]
+Write $\norm c=\norm c_0$. Finite truncations $P_N$ retain $|n|\le N$. They converge in $h^s$ for $c\in h^s$ by convergence of the norm series. In particular finite sums are dense.
+\begin{thm}[Realization]
+The synthesis $\mathcal S c=\sum_n c_ne^{\ii n\theta}$ extends uniquely to a unitary map from $H$ onto $L^2(\T,d\mu)$. Its inverse has coordinates $I_n f=\int f(\theta)e^{-\ii n\theta}\,d\mu$. Real fields correspond exactly to $c=c^*$, where $(c^*)_n=\overline{c_{-n}}$.
+\end{thm}
+\begin{proof}
+Orthogonality gives equality of norms on finite sums, hence an isometric extension with closed range. To see density, the nonnegative kernels
+\[
+ K_m(\theta)=m^{-1}\left|\sum_{j=0}^{m-1}e^{\ii j\theta}\right|^2
+\]
+have integral one and are bounded by $1/(m\sin^2(\delta/2))$ for $\delta\le|\theta|\le\pi$. Averaging a continuous function against translates of $K_m$ gives trigonometric polynomials converging uniformly by uniform continuity and this tail bound. Continuous functions are dense in $L^2$. The coordinate and reality assertions follow by taking inner products and conjugating finite sums, then passing to limits.
+\end{proof}
+Pointwise values of an $L^2$ class are undefined without a representative. For $s>1/2$, Cauchy--Schwarz gives
+\[
+ \sum|c_n|\le C_s\norm c_s,\qquad C_s^2=\sum_n\langle n\rangle^{-2s}<\infty .
+\]
+Synthesis then converges absolutely and uniformly. For $s>j+1/2$ the same reasoning applies to $j$ derivatives. The tail estimate
+\begin{equation}\label{tail}
+ \norm{(1-P_N)c}_r\le\langle N+1\rangle^{r-s}\norm c_s\qquad(r\le s)
+\end{equation}
+follows term by term. Equality is possible at a single omitted frequency.
+
+\subsection*{Translations, shifts and domains}
+Define $(U_tc)_n=e^{\ii nt}c_n$, $(S_k c)_n=c_{n-k}$ and $\Pi_n c=c_ne_n$. Synthesis sends $U_t$ to $f(\theta+t)$ and $S_k$ to multiplication by $e^{\ii k\theta}$. Their parameters have different types.
+\begin{thm}[Generator and commutator]
+The $U_t$ form a strongly continuous unitary group on $H$. Its generator $D$ has domain $h^1$, acts by $(Dc)_n=\ii n c_n$, and satisfies $D^*=-D$. On $h^1$,
+\[
+ [D,S_k]=\ii k S_k,\quad U_t S_k=e^{\ii kt}S_kU_t,\quad
+ \Delta=D^*D=-D^2,\quad \operatorname{dom}\Delta=h^2
+\]
+where the last operator equality is taken on $h^2$.
+\end{thm}
+\begin{proof}
+Continuity follows by dominated convergence with majorant $4|c_n|^2$ for squared increments. Difference quotients converge on $h^1$ since $|e^{\ii nt}-1|\le |nt|$. Conversely a norm limit forces its coordinates to equal $\ii n c_n$, hence $c\in h^1$. Testing an adjoint vector against each $e_n$ forces the sequence $(-\ii n c_n)$ to be square summable, and that condition suffices by Cauchy--Schwarz. Direct substitution proves the commutations, since $S_k$ preserves $h^1$. Applying $D$ twice gives the last domain.
+\end{proof}
+The spectral expansion $Dc=\sum_n\ii n\Pi_nc$ converges in $H$ on this domain. Coefficientwise convergence of both state and derivative proves closedness. The unit vectors $e_n$ prove unboundedness. The normalized counter $E=-\ii D$ is self-adjoint. No derivative with respect to an integer shift parameter is needed.
+
+\sect{Products and primitives}
+Write $(c*d)_n=\sum_k c_kd_{n-k}$, reserving $c^*$ for the involution. For $c,d\in H$ each sum converges absolutely by Cauchy--Schwarz. It gives the coefficient of the $L^1$ product by approximation in $L^2$ and H\"older's inequality. The product need not lie in $L^2$. For example $|\theta|^{-1/3}$ on $(-\pi,\pi)$ is square integrable but its square is not.
+\begin{thm}[Continuous modal product]\label{alg}
+For $s>1/2$, $\norm{c*d}_s\le A_s\norm c_s\norm d_s$ with $A_s=2C_s\max(1,2^{s-1})$. For $c,d\in h^1$,
+\[
+ D(c*d)=(Dc)*d+c*(Dd)\quad\text{in }H .
+\]
+For finite inputs the order $j$ rule has terms $\binom j\ell(D^\ell c)*(D^{j-\ell}d)$ summed over $0\le\ell\le j$.
+\end{thm}
+\begin{proof}
+Use $\langle k+l\rangle^s\le\max(1,2^{s-1})(\langle k\rangle^s+\langle l\rangle^s)$. In each resulting convolution use $\norm{a*b}\le\norm a_{\ell^1}\norm b$, obtained by summing shifted copies of $b$. Apply the preceding embedding. For finite inputs expand $(\ii n)^j=(\ii k+\ii(n-k))^j$. At first order both right-hand terms converge in $H$ under $h^1$ truncation by the same convolution estimate. The left side converges by the algebra bound.
+\end{proof}
+At $n=0$ the derivative identity says $\int f'g\,d\mu=-\int fg'\,d\mu$. The full product rule uses every $n$. A single coefficient represents an integrated constraint.
+
+\begin{defn}[Two integral operations]
+$I_n$ reads an amplitude. The periodic primitive $J$ returns a state by $(Jc)_0=0$ and $(Jc)_n=c_n/(\ii n)$ for $n\ne0$.
+\end{defn}
+\begin{thm}[Fundamental identities]
+For every real $s$, $D:h^{s+1}\to h^s$ and $J:h^s\to h^{s+1}$ are bounded. On their respective domains
+\[
+ DJ=1-\Pi_0,\qquad JD=1-\Pi_0,\qquad I_n\mathcal S Dc=\ii n c_n\quad(c\in h^1).
+\]
+Thus $Du=c$ has a periodic solution precisely for $c_0=0$, in which case all solutions are $Jc+ae_0$, $a\in\C$.
+\end{thm}
+\begin{proof}
+The multiplier bounds are $|n|/\langle n\rangle\le1$ and $\langle n\rangle/|n|\le\sqrt2$ off zero. Multiplying symbols proves the identities. The kernel consists of constants.
+\end{proof}
+For $c\in H$ one recovers the ordinary interval integral as
+\[
+ \int_a^b\mathcal S c(\theta)\,d\theta=(b-a)c_0+\mathcal S Jc(b)-\mathcal S Jc(a).
+\]
+First integrate finite sums. Then use $L^2$ convergence on a bounded interval by periodicity and uniform convergence of the primitives. For $f=2+3\cos(2\theta)$ the oscillatory primitive is $\tfrac32\sin(2\theta)$ and the missing linear term is $2\theta$. The mean measures the obstruction to periodicity.
+
+\subsection*{A general inverse test}
+On a discrete label set let $M_a$ act by a symbol $a_\gamma$ on its maximal $\ell^2$ domain. The equation $M_a u=b$ requires $b=0$ on the zero set and $\sum_{a_\gamma\ne0}|b_\gamma/a_\gamma|^2<\infty$. These conditions suffice by substitution. The inverse on the orthogonal complement of the kernel is bounded in $\ell^2$ exactly when nonzero $|a_\gamma|$ are bounded away from zero, by testing basis vectors.
+
+On $\Z^2$ take $a_{m,n}=\ii(m+\alpha n)$ for irrational $\alpha$. Among $Q+1$ fractional parts of $j\alpha$, $0\le j\le Q$, two occupy the same one of $Q$ equal intervals. Subtraction yields a nonzero frequency below $1/Q$ in modulus. Choose distinct labels with $0<|a_j|<2^{-j}$ and put $b_j=a_j$ there, zero elsewhere. Then $b$ is square summable and orthogonal to the kernel, but any solution has infinitely many entries equal to one. This explains why the circle primitive requires a spectral gap for its bounded inverse estimate.
+
+\sect{Resolution and exact closure}\label{resolution}
+Let $H=V\oplus W$ be a real or complex Hilbert space with orthogonal projections $P$ and $Q=1-P$. Write $x=y+z$ with $y=Px$ observed and $z=Qx$ hidden. Throughout this section $F:H\to H$ is a state update or a velocity. A velocity describes a trajectory only when the differential equation admits a solution.
+\begin{defn}
+The observation is \emph{closed for $F$} if $PF(x)=G(Px)$ for some $G:V\to V$. Define the signed remainder
+\[
+ R_F(y,z)=PF(y+z)-PF(y).
+\]
+\end{defn}
+\begin{prop}[Fiber test]\label{fiber}
+Closure is equivalent to constancy of $PF$ on each set $y+W$, or to $R_F=0$ everywhere. The only possible $G$ is $PF|_V$. For continuously differentiable $F$, closure is equivalent to $P\,\mathrm dF(x)Q=0$ for all $x$.
+\end{prop}
+\begin{proof}
+Take $z=0$ to determine $G$. Differentiate along each hidden line for necessity. Conversely integrate the derivative along $y+t z$ from zero to one.
+\end{proof}
+For locally Lipschitz velocities and existing solutions, closure gives a unique observed trajectory from each observed initial value up to the common lifetime. Conversely identical observed trajectories from all states in a fiber have identical initial velocities. Invariance of $V$ alone means $QF(y)=0$ on $V$ and answers a different question.
+
+\begin{thm}[Quadratic closure]\label{quad}
+Let $F(x)=b+Ax+B(x,x)$, with $A$ bounded linear and $B$ bounded symmetric bilinear. Then
+\[
+ R_F=PAz+2PB(y,z)+PB(z,z).
+\]
+Closure holds precisely when $PAW=0$, $PB(V,W)=0$ and $PB(W,W)=0$.
+\end{thm}
+\begin{proof}
+Expand. With $y=0$ replace $z$ by $-z$ to separate the linear and quadratic parts. Polarize the latter by evaluating at $z_1+z_2$ and subtracting the two diagonal terms. The remaining mixed term must vanish for every pair. The converse follows from the displayed formula.
+\end{proof}
+An arbitrary bilinear interaction can be symmetrized without changing its diagonal. For operations involving conjugation take the underlying real space.
+
+\begin{cor}[Interaction test]
+Suppose $V$ retains labels $S$ and $A$ is diagonal. For finite states with
+$B(e_j,e_k)=b_{jk}e_{j+k}$, exact quadratic closure requires and suffices that
+\[
+ b_{jk}=0\quad\text{whenever }j+k\in S\text{ and }\{j,k\}\not\subset S.
+\]
+This extends by density whenever the maps are continuous on the chosen sequence space.
+\end{cor}
+\begin{proof}
+Test each of the two bilinear restrictions on basis pairs. Bilinearity gives the reverse implication.
+\end{proof}
+For unrestricted convolution on $\Z$ every nonempty proper $S$ fails. Choose $n\in S$ and $j\notin S$. The pair $j,n-j$ reaches $n$. In contrast, on nonnegative labels the initial segment $0,\ldots,N$ is closed since both summands are at most their sum. The distinction is algebraic and persists at every bandwidth.
+
+\subsection*{What is the smallest sufficient set of modes?}
+On a finite label system start with desired outputs $S_0$. At stage $r+1$ retain $S_r$ and adjoin all inputs of nonzero linear and symmetric quadratic coefficients feeding those outputs. Use independent coordinates and combine like polynomial terms first. Iterate until no new labels enter.
+\begin{prop}
+The resulting set is the unique least coordinate set containing $S_0$ whose evolution closes for all initial conditions.
+\end{prop}
+\begin{proof}
+Finiteness gives termination. At termination every retained polynomial uses only retained inputs. Any closed set containing $S_r$ must contain each new input, since a polynomial depending on an omitted variable varies on some fiber. Induction proves minimality.
+\end{proof}
+For example, if $\dot x_0=x_1x_2$, $\dot x_1=x_3$, $\dot x_2=-x_2$, $\dot x_3=0$, the successive sets are $\{0\}$, $\{0,1,2\}$ and $\{0,1,2,3\}$. The result concerns coordinate sets. A nonlinear statistic or a time record may use fewer variables.
+
+\sect{Best prediction at fixed resolution}
+Fix $y$ and suppose only $\norm z\le\rho$ is known. A predictor $g$ sees $y$ and the bound. Measure its worst error by
+\[
+ \mathcal E_y(g)=\sup_{\norm z\le\rho}\norm{PF(y+z)-g},\qquad
+ e_y=\inf_{g\in V}\mathcal E_y(g).
+\]
+Assume the setting of Theorem~\ref{quad}. Define $L_y z=PAz+2PB(y,z)$ on $W$, and put
+\[\beta=\sup_{z\in W,\ \norm z\le1}\norm{PB(z,z)}.\]
+\begin{thm}[Unavoidable error]\label{minimax}
+For every $\rho\ge0$,
+\[
+ \max\{\rho\norm{L_y},\tfrac12\rho^2\beta\}
+ \le e_y\le\mathcal E_y(PF(y))\le\rho\norm{L_y}+\rho^2\beta.
+\]
+If $PB(W,W)=0$, $PF(y)$ is the unique optimal predictor and $e_y=\rho\norm{L_y}$. In general $\lim_{\rho\downarrow0} e_y/\rho=\norm{L_y}$.
+\end{thm}
+\begin{proof}
+The outputs for $z$ and $-z$ differ by $2L_yz$. At least one error is at least half that distance. Their midpoint differs from the output at zero by $PB(z,z)$. A ball containing all outputs contains this midpoint, giving the second lower bound. The expansion and triangle inequality give the upper bound. If the quadratic term vanishes, the mean of the squared errors of the opposite pair is
+$\norm{PF(y)-g}^2+\norm{L_yz}^2$ by the parallelogram law. Taking the supremum proves uniqueness even when the operator norm is not attained. Division by $\rho$ and passage to the limit finish the proof.
+\end{proof}
+\begin{ex}[The best correction can be nonzero]
+On $\R^2$ observe the first coordinate and take $F(y,z)=(z^2,0)$. The output interval is $[0,\rho^2]$, with optimal center $\rho^2/2$. Ignoring the hidden variable doubles the worst error. For complex $z$ with complex output $z^2$ the image is the full disk, whose center is zero. The scalar field matters.
+\end{ex}
+
+\begin{prop}[Sharp mean estimate for real fields]
+Let real $f$ have observed coefficients $y=P_N c$ and $\norm{Q c}_s\le M$, where $Q=1-P_N$ and $s\ge0$. For the mean of $f^2$, the complete interval of possibilities is
+\[
+ \left[\norm y^2,\ \norm y^2+M^2\langle N+1\rangle^{-2s}\right].
+\]
+Its midpoint is optimal for absolute error.
+\end{prop}
+\begin{proof}
+Parseval and orthogonality give $\int f^2\,d\mu=\norm y^2+\norm{Qc}^2$. Apply \eqref{tail}. Every excess $a^2$ in the interval is reached by adding $\sqrt2 a\cos((N+1)\theta)$ to the observed synthesis. Half the endpoint separation is necessary and sufficient.
+\end{proof}
+For $N=2$, $s=1$, $M=1$ and observed field $1+\cos\theta$, the measured part contributes $3/2$. The admissible interval is $[1.5,1.6]$. The estimate $1.55$ has a guaranteed error at most $0.05$. Increasing bandwidth reduces the uncertainty according to the supplied regularity bound.
+
+\subsection*{From instantaneous error to trajectory error}
+Suppose $x'=F(x)$ and $v'=PF(v)$ with $v(0)=Px(0)$, and $PF|_V$ is Lipschitz with constant $K$ on the region visited. If $\norm{R_F(y(t),z(t))}\le r(t)$, then
+\[
+ \norm{Px(t)-v(t)}\le\int_0^t e^{K(t-s)}r(s)\,ds .
+\]
+Indeed the norm of the difference has upper right derivative at most $K$ times itself plus $r$, by the differential equations. Multiply by $e^{-Kt}$ and integrate (or use the integral Gronwall inequality). For quadratic systems one may use $r(t)=\rho(t)\norm{L_{y(t)}}+\rho(t)^2\beta$ given an independent hidden norm bound. An instantaneous lower bound alone says nothing about accumulation, since signed errors can cancel in time.
+
+\sect{Transfer, memory and reconstruction}\label{memory}
+Take a finite complex Hilbert space and $\dot x=Ax$ with $A^*=-A$. Relative to $V\oplus W$ write
+\[
+ A=\begin{pmatrix}B&C\\-C^*&H_0\end{pmatrix},\qquad B^*=-B,\quad H_0^*=-H_0 .
+\]
+Total squared norm is constant since $\Rea\ip x{Ax}=0$. The observed norm can change. We take positive current to mean gain by the observed part.
+
+\begin{thm}[One coupling, three measurements]\label{bridge}
+For hidden radius $\rho$, the optimal worst-case velocity error is $\rho\norm C$. At fixed $y$ the attainable signed currents are precisely
+\[
+ \frac{d}{dt}\norm y^2=2\Rea\ip y{Cz}
+ \ \in [-2\rho\norm{C^*y},2\rho\norm{C^*y}].
+\]
+The observed trajectory satisfies
+\[
+ \dot y(t)=By(t)+Ce^{tH_0}z(0)-\int_0^t K(t-s)y(s)\,ds,
+ \qquad K(t)=Ce^{tH_0}C^*.
+\]
+Consequently $\norm{K(0)}=\norm C^2$, and the largest absolute current over unit observed states and admissible hidden states is twice the optimal velocity error (for $V\ne0$).
+\end{thm}
+\begin{proof}
+Apply Theorem~\ref{minimax} with linear field. Differentiating the squared norm eliminates the $B$ term. When $C^*y\ne0$ take real multiples of $C^*y$ to attain the full stated interval. Otherwise all currents vanish. Solve $\dot z=H_0z-C^*y$ by variation of constants and insert the result into $\dot y=By+Cz$. Finally $\ip y{K(0)y}=\norm{C^*y}^2$ and $K(0)$ is positive semidefinite.
+\end{proof}
+Thus a zero measured current need not imply a zero remainder. For $y=1$, $C=1$, $z=\ii$, the hidden velocity contribution is orthogonal to $y$ in the real inner product. It changes phase to first order.
+
+\begin{prop}[Pairwise accounting]
+In an orthonormal basis define $J_{jk}=2\Rea(\bar x_j A_{jk}x_k)$. Then $J_{jk}=-J_{kj}$ and the rate of squared norm on a label set $S$ equals $\sum_{j\in S,k\notin S}J_{jk}$.
+\end{prop}
+\begin{proof}
+Use $A_{kj}=-\overline{A_{jk}}$ and sum the component derivatives. Internal pairs cancel. The same instantaneous proof works for a state-dependent skew-adjoint matrix $A(x)$.
+\end{proof}
+For a general nonlinear $F$ with $\Rea\ip x{F(x)}=0$ at every state, the same differentiation gives $d\norm y^2/dt=2\Rea\ip y{R_F(y,z)}$ because $\Rea\ip y{F(y)}=0$. This is a mathematical meaning for signed transfer across a chosen resolution \cite{lab}.
+
+\subsection*{When can a record identify the initial state?}
+Let $A$ now be any $d\times d$ matrix. For $T>0$ define the observation matrix and time Gramian
+\[
+ \mathcal O=\begin{bmatrix}P\\PA\\ \vdots\\ PA^{d-1}\end{bmatrix},\qquad
+ G_T=\int_0^T e^{tA^*}P^*P e^{tA}\,dt .
+\]
+\begin{thm}[Finite reconstruction]
+The record $y(t)=Pe^{tA}x_0$ on $[0,T]$ determines every $x_0$ iff $\mathcal O$ has full column rank, equivalently $G_T$ is positive definite. In this case
+\[
+ x_0=G_T^{-1}\int_0^T e^{tA^*}P^*y(t)\,dt .
+\]
+The operator norm of this inverse from $L^2$ records to states is $1/\sqrt{\lambda_{\min}(G_T)}$.
+\end{thm}
+\begin{proof}
+The Gramian quadratic form is the integrated squared record. Vanishing forces the continuous record to vanish everywhere, hence all its initial derivatives vanish. Conversely if the first $d$ derivatives starting at order zero vanish, Cayley--Hamilton forces every higher one to vanish and the exponential series gives zero. Writing $M$ for the record map gives $G_T=M^*M$. The formula follows by substitution. The inverse $L=G_T^{-1}M^*$ satisfies $LL^*=G_T^{-1}$, proving the norm assertion.
+\end{proof}
+\begin{ex}[Two-mode exchange]
+Set $B=H_0=0$, $C=\kappa>0$. Then $y(t)=y_0\cos\kappa t+z_0\sin\kappa t$. Two samples at $0$ and $t$ recover $z_0$ exactly when $\sin\kappa t\ne0$. The Gramian eigenvalues are $T/2\pm|\sin(\kappa T)|/(2\kappa)$ by integrating the products of sine and cosine. The smaller behaves as $\kappa^2T^3/12$ for small $T$. Exact recovery on arbitrarily short intervals is consistent with severe noise amplification.
+\end{ex}
+
+\sect{Variations and modal geometry}
+Regard complex spaces as real Hilbert spaces with pairing $(a,b)_\R=\Rea\ip ab$. A Fr\'echet derivative of a real functional $\Phi$ at $c$ is a bounded real-linear map satisfying
+\[
+ \Phi(c+h)-\Phi(c)=\mathrm d\Phi(c)[h]+o(\norm h).
+\]
+Its gradient represents this map in the chosen metric. Directional limits alone do not establish the uniform remainder required here.
+\begin{prop}[Coupling gradient]
+Let $b\in\ell^1$, $Mc=b*c$, and let $T$ be a bounded real diagonal multiplier with entries $\tau_n$. Then $\Phi(c)=\ip{Mc}{TMc}$ on $H$ has gradient
+\[
+ \nabla\Phi=2M^*TMc,\qquad
+ (\nabla\Phi)_m=2\sum_n\overline{b_{n-m}}\tau_n(Mc)_n .
+\]
+\end{prop}
+\begin{proof}
+The convolution bound gives $\norm M\le\norm b_{\ell^1}$. Expansion produces two conjugate linear-in-increment terms and a remainder bounded by $\norm T\norm M^2\norm h^2$. Evaluate the adjoint on basis vectors. The conjugation is necessary even when all weights are positive.
+\end{proof}
+
+\subsection*{A nonlinear Euler equation}
+On the real-field subspace of $h^1$ take $g\in H$ representing a real field, $\lambda>0$, $\eta\ge0$, and minimize
+\[
+ \Phi(c)=\tfrac12\norm{Dc}^2+\tfrac\lambda2\norm c^2+
+ \tfrac\eta4\norm{c*c}^2-(g,c)_\R .
+\]
+\begin{thm}
+There is a unique minimizer. It lies in $h^2$ and is the unique real $h^1$ solution, coefficient by coefficient, of
+\[
+ (n^2+\lambda)c_n+\eta(c*c*c)_n=g_n .
+\]
+\end{thm}
+\begin{proof}
+The quadratic part controls $\min(1,\lambda)\norm c_1^2/2$ and the linear term grows at most linearly. A minimizing sequence is bounded in $h^1$. Extract a subsequence converging in each coordinate by diagonal selection. The limit belongs to $h^1$ by the bound on every finite partial norm. Estimate \eqref{tail} gives strong convergence in $H$. The synthesized fields are uniformly bounded by the $h^1$ embedding, so their squares converge in $L^2$ by factoring the difference. The derivative norm is lower semicontinuous by finite partial sums. Thus the limit minimizes. Strict convexity follows from the positive quadratic form and convexity of the fourth power on real numbers.
+
+Expand the polynomial in $c+h$. The algebra estimate bounds the terms of order at least two by $O(\norm h_1^2)$ locally. The first variation is
+\[
+ (Dc,Dh)_\R+(\lambda c+\eta c*c*c-g,h)_\R .
+\]
+Here the cubic follows from integrating the real field's fourth power. Testing the mean and each real sine and cosine gives the equation. Conversely the equation implies stationarity by density and hence minimality by convexity. The right side after moving the cubic to the right lies in $H$, giving $(n^2 c_n)\in H$.
+\end{proof}
+A single cosine of amplitude $a$ produces a third harmonic $\eta a^3/4$ in the equation since $\cos^3\theta=(3\cos\theta+\cos3\theta)/4$. Pure first-harmonic forcing cannot sustain a pure nonzero first-harmonic solution when $\eta>0$.
+
+\subsection*{The geometry supplied by a constraint}
+In a finite real coefficient space $V$ of dimension at least three, use the induced real metric. On the sphere $\norm c=r>0$ the tangent vectors satisfy $(c,h)_\R=0$ and tangent projection is $P_c h=h-c(c,h)_\R/r^2$. Differentiating the constraint gives necessity and the normalized curve $r(c+th)/\norm{c+th}$ gives sufficiency.
+\begin{prop}
+For tangent fields $X,Y$ the metric connection is
+\[
+ \nabla_XY=P_c\,\mathrm dY[X]=\mathrm dY[X]+c(X,Y)_\R/r^2 .
+\]
+For $R(X,Y)Z=\nabla_X\nabla_Y Z-\nabla_Y\nabla_X Z-\nabla_{[X,Y]}Z$,
+\[
+ R(X,Y)Z=\big((Y,Z)_\R X-(X,Z)_\R Y\big)/r^2 .
+\]
+\end{prop}
+\begin{proof}
+Differentiate $(c,Y)_\R=0$. Projection preserves pairings with tangent vectors, giving the metric product rule. The correction is symmetric, hence torsion vanishes. In the second derivative project $\mathrm d_X(\mathrm d_YZ+c(Y,Z)_\R/r^2)$. Terms proportional to $c$ disappear. Antisymmetrizing cancels ambient second derivatives against the bracket term and leaves the formula.
+\end{proof}
+The sphere therefore has sectional curvature $1/r^2$. For a unit tangent $v$ the curve $c\cos(t/r)+rv\sin(t/r)$ has purely normal acceleration, so it is a unit-speed geodesic. Flat coefficient space acquires this curvature through the imposed norm constraint.
+
+A closed $\ell^1$ budget $K=\{c:\sum|c_n|\le V_0\}$ in a finite band is convex and generally has corners. For a differentiable convex objective a feasible $c$ minimizes precisely when $(\nabla\Phi(c),d-c)_\R\ge0$ for every $d\in K$. Differentiate each feasible segment for necessity and use the convex supporting inequality for sufficiency. This remains valid at corners where a smooth tangent space would be inappropriate.
+
+\sect{Evolution and approximation}
+\subsection*{Diffusion and smoothing}
+For $\nu>0$ define $(T_t c)_n=e^{-\nu n^2t}c_n$ for $t\ge0$. Multiplication of symbols gives a contraction semigroup on $H$, strongly continuous by dominated convergence. For $t>0$ and integer $j\ge1$,
+\[
+ \norm{D^jT_tc}\le\left(\frac{j}{2e\nu t}\right)^{j/2}\norm c,\qquad
+ \norm{T_tc-\Pi_0c}\le e^{-\nu t}\norm{c-\Pi_0c}.
+\]
+Maximize $x^je^{-\nu t x^2}$ over $x\ge0$ for the first bound and use $n^2\ge1$ off zero for the second. On any compact positive time interval the differentiated series converges in $H$. Thus $\dot u=-\nu\Delta u$ for $u=T_tc$, and $\frac{d}{dt}\norm u^2=-2\nu\norm{Du}^2$. Each scalar equation fixes its solution uniquely. Backward inversion at positive time amplifies $e_n$ by $e^{\nu n^2t}$ and is unbounded.
+
+\subsection*{A nonlinear phase evolution}
+Consider the nonlinear system
+\begin{equation}\label{phase}
+ \dot c=F(c)=\ii c * (c^*) * c,\qquad c(0)=a\in h^s,\quad s>1/2 .
+\end{equation}
+In synthesis the equation reads $\dot f=\ii |f|^2 f$. Its modulus is fixed at each point, so the solution is
+\[
+ f(t,\theta)=f(0,\theta)\exp(\ii t|f(0,\theta)|^2).
+\]
+This establishes uniqueness by scalar evaluation. Existence in $h^s$ for every finite time follows by expanding the exponential in the algebra of Theorem~\ref{alg}. The $k$th term of the state has norm at most $\norm a_s(|t| A_s^2\norm a_s^2)^k/k!$. The derivative series converges locally uniformly as well. The solution conserves total squared norm and may generate new labels immediately. For $a=e_0+e_1$, $F(a)=\ii(e_{-1}+3e_0+3e_1+e_2)$.
+
+\begin{thm}[Finite-band convergence]\label{gal}
+Let $\dot v_N=P_N F(v_N)$, $v_N(0)=P_Na$. These solutions exist for all real time. For fixed $T>0$, $1/2<r<s$ and $M=\max_{[0,T]}\norm{c(t)}_s$, set $L=3A_r^2(M+1)^2$. If $\delta=\langle N+1\rangle^{r-s}M e^{LT}<1$, then
+\[
+ \sup_{0\le t\le T}\norm{v_N(t)-c(t)}_r\le\delta.
+\]
+\end{thm}
+\begin{proof}
+Local existence follows from the polynomial vector field in finite dimension. Since $v_N=P_Nv_N$, its squared norm derivative equals $2\Rea\ip{v_N}{F(v_N)}=0$ by synthesis. Boundedness prevents finite-time escape. In the $h^r$ ball of radius $M+1$ telescoping the three factors shows $F$ is $L$-Lipschitz. Subtract the integral equations for $v_N$ and $P_Nc$ and use \eqref{tail} to obtain
+\[
+ \norm{v_N(t)-c(t)}_r\le\langle N+1\rangle^{r-s}M+
+ L\int_0^t\norm{v_N(u)-c(u)}_r\,du
+\]
+until the error reaches one. Gronwall's inequality excludes such a first time.
+\end{proof}
+This bound is conservative. It separates the available tail estimate from amplification by nonlinear evolution. Conservation of total norm on its own would allow the wrong distribution among modes.
+
+\subsection*{A stochastic finite-band comparison}
+In $d$ real orthonormal coordinates let $\lambda_j\ge0$ be Laplacian eigenvalues and $dX_j=-\nu\lambda_j X_j\,dt+\sigma_j\,dB_j$ for independent standard Brownian motions and deterministic initial values. The integrating factor gives
+\[
+ X_j(t)=e^{-\nu\lambda_jt}X_j(0)+\sigma_j\int_0^t e^{-\nu\lambda_j(t-u)}\,dB_j(u).
+\]
+By the mean-zero property and It\^o isometry the variance is $\sigma_j^2(1-e^{-2\nu\lambda_jt})/(2\nu\lambda_j)$ for positive $\lambda_j$, and $\sigma_j^2t$ at zero. Hence
+\[
+ \frac{d}{dt}\mathbb E\norm X^2=-2\nu\sum_j\lambda_j\mathbb E X_j^2+\sum_j\sigma_j^2 .
+\]
+The last term records quadratic variation. For countably many coordinates, the centered series at fixed $t$ converges in mean square in $H$ precisely when these variances sum to a finite value, by orthogonality of coordinate directions. This fixed-time statement makes no path regularity assertion.
+
+\sect{Sampling and implementation}
+For background on spectral discretization see \cite{spectral}. Suppose $c$ is absolutely summable. Take $M$ equally spaced readings at $\theta_j=2\pi j/M$. The discrete coefficient is
+\begin{equation}\label{alias}
+ \widetilde c_n=\frac1M\sum_{j=0}^{M-1}\mathcal S c(\theta_j)e^{-\ii n\theta_j}
+ =\sum_{q\in\Z}c_{n+qM}.
+\end{equation}
+Interchange the sums and evaluate the finite geometric progression. In particular $P_N$ deletes unobserved labels whereas sampling adds some of them into the observed ones. At five samples $e_2-e_7$ is invisible even though its squared norm is two.
+
+\begin{thm}[Exact product grid]\label{grid}
+For $p\ge1$ input factors supported on $[-N,N]$, $N\ge1$, pointwise multiplication on $M$ samples followed by discrete coefficient extraction agrees with exact convolution on every $|n|\le N$ for all inputs iff $M>(p+1)N$.
+\end{thm}
+\begin{proof}
+The largest possible distance between a product label and a requested label is $(p+1)N$. If $M$ is larger, \eqref{alias} has no other contribution. If $1\le M\le(p+1)N$, the label $M-N$ lies in $[-pN,pN]$, so is a sum of $p$ integers in $[-N,N]$ (the sum of integer intervals fills their sum interval). Take the corresponding pure modes. Their product aliases to $-N$ although that exact coefficient is zero.
+\end{proof}
+For \eqref{phase}, conjugating a band-limited field reverses labels and leaves the band unchanged. Choose $M=4N+1$ or larger. The following uses the unnormalized forward discrete transform and inverse transform divided by $M$.
+\begin{verbatim}
+C = zeros(M, complex)
+for n in -N,...,N:
+    C[n mod M] = c[n]
+f = M * ifft(C)
+G = fft(i * abs(f)^2 * f) / M
+return [G[n mod M] for n in -N,...,N]
+\end{verbatim}
+Here powers and products in the grid expression act componentwise. This computes a velocity. A time-stepping rule introduces its own error. For a concrete check, at $N=1$ the state $e_{-1}+e_1$ produces cubic labels $\pm3$ and $\pm1$. With four grid points $3$ folds to $-1$ and $-3$ to $1$, changing each retained amplitude from $3\ii$ to $4\ii$. Five samples restore $3\ii$.
+
+\subsection*{Phase and cancellation}
+Put $a=e_2+e^{\ii\phi}e_7$. On five points the observed coefficient at $2$ is $1+e^{\ii\phi}$. Its squared modulus is $2+2\cos\phi$. At $\phi=\pi+\varepsilon$ this equals $\varepsilon^2+O(\varepsilon^4)$, while the signed imaginary part is $-\varepsilon+O(\varepsilon^3)$. Equal intensity readings can correspond to opposite perturbations. A phase reference gives an additional observable.
+
+A second grid can recover both amplitudes. Shift the five evaluation points by $h$ and demodulate with the actual shifted angles. For arbitrary amplitudes $a_2,a_7$ the two readings are $u=a_2+a_7$ and $v=a_2+e^{5\ii h}a_7$. Thus
+\[
+ a_7=(v-u)/(e^{5\ii h}-1),\qquad a_2=u-a_7 .
+\]
+The denominator has maximal modulus two at $h=\pi/5$ modulo $2\pi/5$. This inverse relies on the specified support. A third unknown amplitude at $12$ destroys uniqueness for two complex measurements.
+
+\begin{prop}[Shifted grids]
+Suppose a residue class contains at most $d$ known possible labels $n+q_j M$ with distinct integers $q_j$. Demodulated readings at shifts $0,h,\ldots,(d-1)h$ recover the coefficients if the numbers $e^{\ii q_jMh}$ are distinct.
+\end{prop}
+\begin{proof}
+The measurement matrix has entries $(e^{\ii q_jMh})^\ell$. Its first as many rows as columns form a Vandermonde matrix with nonzero determinant. If two nodes coincide, their columns coincide for every number of these equally spaced shifts.
+\end{proof}
+
+\sect{Symmetry and the limits of projection}
+\subsection*{A periodic uncertainty inequality}
+A pure mode $e_m$ has zero frequency variance. A bounded angle coordinate has finite variance in that state. Their standard deviations cannot have a universal positive product. Use a periodic observable instead. For $\norm c=1$, $c\in h^1$, let
+\[
+ a=\ip c{Ec},\quad \sigma=\norm{(E-a)c},\qquad
+ u=\ip c{S_1c}=\int e^{\ii\theta}|\mathcal S c|^2\,d\mu .
+\]
+\begin{thm}
+The circular moment and frequency spread obey
+\[
+ |u|\le2\sigma\sqrt{1-|u|^2}.
+\]
+\end{thm}
+\begin{proof}
+Take the expectation of $[E,S_1]=S_1$. Subtracting the scalars $a,u$ inside the commutator leaves it unchanged. The two terms are
+$\ip{(E-a)c}{(S_1-u)c}$ and $\ip{(S_1^*-\bar u)c}{(E-a)c}$ with opposite signs. Both centered shift vectors have squared norm $1-|u|^2$ by unitarity. Apply Cauchy--Schwarz.
+\end{proof}
+For the pure mode $u=0$. For $c=(e_0+e_1)/\sqrt2$ one obtains $u=1/2$ and $\sigma=1/2$. The inequality is independent of the angular origin because changing that origin only rotates $u$.
+
+\subsection*{Which operators are convolutions?}
+On a periodic array of length $m$, let $S$ shift by one site. A matrix $A$ commutes with $S$ precisely when its columns are shifts of its first column, since $Ae_j=AS^je_0=S^jAe_0$. This is precisely circular convolution. Conversely convolution commutes with shifts by associativity. Thus a data-dependent matrix must pass a structural test before a single convolution represents it. Even a positive row-stochastic matrix can fail, for example
+$\left(\begin{smallmatrix}3/4&1/4\\1/2&1/2\end{smallmatrix}\right)$.
+Neither a fixed bandwidth nor an error guarantee follows from the existence of a Fourier representation.
+
+\subsection*{Index depends on the domain}
+For a bounded linear map between Hilbert spaces with closed range and finite kernel and cokernel, the index is the kernel dimension minus the codimension of the range. The map $D:h^1\to H$ has index zero by the primitive theorem. Now retain only $n\ge0$ with projection $P_+$ and work on $H_+=P_+H$. Define $T_k=P_+S_k|_{H_+}$.
+\begin{prop}
+For every integer $k$, $\operatorname{ind}T_k=-k$.
+\end{prop}
+\begin{proof}
+For $k\ge0$ the map is injective and its closed range omits exactly the first $k$ coordinates. For $k<0$ it is onto and kills the first $-k$ coordinates. Both cases give the formula.
+\end{proof}
+Here $k$ is the winding of the particular multiplier $e^{\ii k\theta}$. Passing to a one-sided space changes the operator and makes a nonzero index possible.
+
+\subsection*{A valid symmetry reduction}
+Let $R$ be an isometric involution on a real Hilbert space, linear with $R^2=1$. If an $R$-invariant objective on an invariant feasible set has a unique minimizer $x$, then $Rx=x$ because $Rx$ is another minimizer. With a convex objective and convex feasible set, averaging any minimizer with its reflection yields a fixed minimizer. This follows directly from the convexity inequality.
+
+Without these hypotheses, a symmetric set can consist entirely of off-axis pairs. The even polynomial $(x^2-1)^2$ has minima at $\pm1$ and a local maximum at zero. On $\T^2$, restriction to the circle $\theta_2=0$ annihilates every field $(e^{\ii\theta_2}-1)g(\theta_1)$, so that restriction cannot identify arbitrary states. For another example, the polynomial $(s-1/2)^2-1/16$ is invariant under $s\mapsto1-s$ but both zeros lie off the fixed line of $s\mapsto1-\bar s$. Such symmetries cannot by themselves establish a zero-location theorem. No conclusion about the Riemann hypothesis is assumed here.
+
+The appropriate test for a proposed lower-dimensional description is Proposition~\ref{fiber} for prediction and injectivity on admissible states for reconstruction. A projection can pass one test and fail the other. For instance every coordinate projection commutes with heat evolution, but two distinct initial states with identical observed coefficients remain indistinguishable from that record for all positive time.
+
+\sect{Problems and further directions}
+\subsection*{Exercises with solutions}
+\textbf{1. An inverse with resonance.} Determine the solvability of $(\Delta-4)c=g$ from $h^2$ to $H$. Find the smallest-norm solution for $g=e_0+e_3$.
+
+\emph{Solution.} Require $g_{\pm2}=0$. Divide the remaining coefficients by $n^2-4$. The ratio $\langle n\rangle^2/|n^2-4|$ is bounded off resonance, giving $h^2$ regularity. The kernel is spanned by $e_{\pm2}$. Orthogonality gives $-e_0/4+e_3/5$.
+
+\medskip
+\textbf{2. Phase transfer.} In the two-mode system of Section~\ref{memory} take $\kappa=1$, $y_0=1$ and $z_0=e^{\ii\phi}$. Determine when the observed power is constant and whether this implies a zero hidden contribution.
+
+\emph{Solution.} The power is $1+\sin(2t)\cos\phi$. It is constant exactly for $\cos\phi=0$. Then $z_0=\pm\ii$, so the hidden contribution to the initial velocity has modulus one.
+
+\medskip
+\textbf{3. How much should be stored?} On $\Z$ evolve a finite state by $c^{(r+1)}=S_1c^{(r)}+S_{-1}c^{(r)}$. Which initial labels are needed to predict $c^{(r)}_0$ at one prescribed step $r$? What if all steps through $r$ are requested?
+
+\emph{Solution.} The commuting shifts give $\sum_{j=0}^r\binom rj S_{2j-r}$. The exact labels are $r-2j$ for $0\le j\le r$. All coefficients are nonzero, so independent variation proves necessity. Taking the union for earlier steps gives $[-r,r]\cap\Z$. No fixed finite band handles all horizons for arbitrary initial states.
+
+\medskip
+\textbf{4. A noisy second grid.} In the two-grid inverse with labels $2,7$, suppose each complex reading has error of modulus at most $\epsilon$. Determine the sharp worst error in the recovered seventh coefficient.
+
+\emph{Solution.} Differencing gives at most $2\epsilon/|e^{5\ii h}-1|$, attained by opposite errors. The optimal shift reduces the bound to $\epsilon$. At a singular shift even noiseless recovery fails.
+
+\medskip
+\textbf{5. A hidden interaction.} Let $\dot x_0=x_1x_{-1}$, $\dot x_{\pm1}=\pm\ii x_{\pm1}$ with $x_{-1}=\bar x_1$. Does $x_0$ close? Find one additional real scalar making the enlarged system closed.
+
+\emph{Solution.} At fixed $x_0$, varying $|x_1|$ changes its rate. Store $p=|x_1|^2$. Differentiation gives $\dot p=0$ and $\dot x_0=p$. Phase remains unrecoverable. This illustrates why the smallest closed coordinate set and the smallest sufficient statistic are different optimization problems.
+
+\subsection*{Questions for further work}
+These are directions for this formulation. Their status in the broader literature requires separate investigation.
+\begin{enumerate}
+\item \textbf{Optimal nonlinear observations.} For a given polynomial field and a prescribed output, find the smallest family of additional real polynomials of degree at most $m$ whose time derivatives are polynomials in the family and output. What restrictions on the interaction coefficients make a degree bound possible?
+\item \textbf{Sharp prediction under mixed coupling.} Theorem~\ref{minimax} solves the case of no hidden quadratic contribution. For vector outputs with both terms present, characterize when the uncorrected center $PF(y)$ remains optimal. The real-square and complex-square examples provide opposite tests.
+\item \textbf{Persistent reconstruction.} For repeated projection and evolution, bound the smallest singular value of a finite observation record uniformly as bandwidth grows. Determine how the sample times must change when near-resonant frequencies occur.
+\end{enumerate}
+
+\noindent The common issue is what information must remain available for the next operation. For a derivative the retained label can suffice. For a product, a missing pair of labels may return to the observed band. For evolution, the past may supply distinctions absent from a single reading. Each statement depends on a specified operation, observation and class of states.
+
+\clearpage
+\markboth{Sources and notation}{}
+\phantomsection\addcontentsline{toc}{section}{Notation and sources}
+\section*{Notation and sources}
+\begin{tabular}{@{}lp{.70\linewidth}@{}}\toprule
+Symbol & Meaning\\\midrule
+$e_n,\ c_n$ & Unit mode and complex amplitude\\
+$\mathcal S,\ I_n$ & Field synthesis and coefficient extraction\\
+$h^s,\ H$ & Weighted coefficient space and $h^0$\\
+$U_t,\ S_k$ & Translation in angle and shift in label\\
+$D,\ E,\ \Delta$ & Derivative, normalized counter and positive Laplacian\\
+$J,\ \Pi_n$ & Zero-mean primitive and single-mode projection\\
+$c*d,\ c^*$ & Convolution and conjugate reversal\\
+$P_N,\ P,\ Q$ & Band projection, general observation projection and $1-P$\\
+$R_F,\ e_y$ & Signed velocity or update difference and least worst-case error\\
+$K(t),\ G_T$ & Memory kernel and observation Gramian in Section~\ref{memory}\\
+\bottomrule\end{tabular}
+
+\subsection*{Reading the sources}
+The original manuscript supplies the questions and notation. The present formulation revises the operator domains, separation of integral operations, symmetry arguments and gradient conventions. The project notes motivate the transfer and sampling examples. The external references give background for the classical methods. The proofs in this text specify their own hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{source} Texture. \emph{Harmonic Modal Calculus. A spectral reformulation of differential and integral analysis on mode-structured domains}. Original project manuscript, Sections 1--7.
+\bibitem{lab} Lunicity project. \emph{Is the discarded remainder carrying the exchange?} and \emph{Does the five-position reader select the original remainder?} Research notes in \texttt{hmc\_extension/current\_prediction.md} and \texttt{triad\_prediction.md}.
+\bibitem{mit} MIT OpenCourseWare. \href{https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/pages/lecture-notes-and-readings/}{\emph{18.102 Introduction to Functional Analysis}}, Spring 2021, lectures on Fourier series and Hilbert spaces.
+\bibitem{memory} A. Gouasmi, E. J. Parish and K. Duraisamy. \href{https://arxiv.org/abs/1611.06277}{\emph{A Priori Estimation of Memory Effects in Coarse-Grained Nonlinear Systems Using the Mori--Zwanzig Formalism}}. arXiv:1611.06277.
+\bibitem{obs} Stanford University, EE263. \href{https://ee263.stanford.edu/lectures/observ.pdf}{\emph{Observability and state estimation}}. Lecture notes.
+\bibitem{spectral} L. N. Trefethen. \href{https://people.maths.ox.ac.uk/trefethen/spectral.html}{\emph{Spectral Methods in MATLAB}}. SIAM, Philadelphia, 2000.
+\end{thebibliography}
+\end{document}
